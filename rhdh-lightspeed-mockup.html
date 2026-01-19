@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lightspeed | Red Hat Developer Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================
+       CSS VARIABLES - Design Tokens
+       ===================================================== */
+    :root {
+      /* Brand Colors */
+      --rh-red: #EE0000;
+      --rh-blue: #0066CC;
+      --rh-blue-hover: #004080;
+      
+      /* Neutral Colors */
+      --color-dark: #151515;
+      --color-text-primary: #151515;
+      --color-text-secondary: #6A6E73;
+      --color-text-muted: #8A8D90;
+      
+      /* Background Colors */
+      --bg-dark: #151515;
+      --bg-light: #F5F5F5;
+      --bg-white: #FFFFFF;
+      --bg-info: #E7F1FA;
+      
+      /* Border Colors */
+      --border-light: #D2D2D2;
+      --border-medium: #B8BBBE;
+      --border-info: #73BCF7;
+      
+      /* Shadows */
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.1);
+      --shadow-elevated: 0 4px 8px rgba(0, 0, 0, 0.12);
+      
+      /* Typography */
+      --font-display: 'Red Hat Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-text: 'Red Hat Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      
+      /* Spacing */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+      --space-2xl: 48px;
+      
+      /* Layout */
+      --header-height: 56px;
+      --sidebar-width: 220px;
+      --chat-history-width: 340px;
+      
+      /* Borders */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+    }
+
+    /* =====================================================
+       RESET & BASE STYLES
+       ===================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-text);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--color-text-primary);
+      background-color: var(--bg-light);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* =====================================================
+       LAYOUT STRUCTURE
+       ===================================================== */
+    .app-layout {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* =====================================================
+       TOP NAVIGATION BAR
+       ===================================================== */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--header-height);
+      background-color: var(--bg-dark);
+      padding: 0 var(--space-md);
+      position: relative;
+      z-index: 100;
+    }
+
+    .top-nav-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: white;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 500;
+      color: white;
+      line-height: 1.2;
+    }
+
+    .logo-text span {
+      display: block;
+      font-weight: 600;
+    }
+
+    .search-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--color-text-muted);
+    }
+
+    .search-input {
+      width: 280px;
+      height: 36px;
+      padding: 0 var(--space-md) 0 40px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      color: white;
+      font-size: 14px;
+      font-family: var(--font-text);
+      transition: all 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .search-input:focus {
+      outline: none;
+      background-color: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .top-nav-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      color: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .nav-icon-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-icon-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 24px;
+      background-color: rgba(255, 255, 255, 0.2);
+      margin: 0 var(--space-sm);
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .user-menu:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .user-avatar {
+      width: 28px;
+      height: 28px;
+      background-color: var(--rh-blue);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-avatar svg {
+      width: 16px;
+      height: 16px;
+      color: white;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .user-menu .chevron {
+      width: 16px;
+      height: 16px;
+      opacity: 0.7;
+    }
+
+    /* =====================================================
+       LEFT SIDEBAR
+       ===================================================== */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-white);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .sidebar-nav {
+      padding: var(--space-md) 0;
+      flex: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--color-text-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+      border-left: 3px solid transparent;
+      margin-left: -3px;
+    }
+
+    .nav-item:hover {
+      background-color: var(--bg-light);
+    }
+
+    .nav-item.active {
+      background-color: #E7F1FA;
+      border-left-color: var(--rh-blue);
+      color: var(--rh-blue);
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-separator {
+      height: 1px;
+      background-color: var(--border-light);
+      margin: var(--space-sm) var(--space-md);
+    }
+
+    .nav-item-expandable {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      color: var(--color-text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .nav-item-expandable:hover {
+      background-color: var(--bg-light);
+    }
+
+    .nav-item-expandable .nav-item-content {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .nav-item-expandable svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* =====================================================
+       CHAT HISTORY PANEL
+       ===================================================== */
+    .chat-history-panel {
+      width: var(--chat-history-width);
+      background-color: var(--bg-white);
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .chat-history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .chat-history-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    .chat-history-title svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .close-panel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .close-panel-btn:hover {
+      background-color: var(--bg-light);
+    }
+
+    .chat-history-search {
+      padding: var(--space-md);
+    }
+
+    .chat-search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 var(--space-md) 0 40px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: var(--font-text);
+      color: var(--color-text-primary);
+      position: relative;
+    }
+
+    .chat-search-input::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    .chat-search-input:focus {
+      outline: none;
+      border-color: var(--rh-blue);
+    }
+
+    .chat-search-wrapper {
+      position: relative;
+    }
+
+    .chat-search-wrapper svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--color-text-muted);
+    }
+
+    .resize-handle {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: transparent;
+      cursor: ew-resize;
+      transition: background-color 0.15s ease;
+    }
+
+    .resize-handle:hover {
+      background-color: var(--rh-blue);
+    }
+
+    /* =====================================================
+       MAIN CONTENT AREA
+       ===================================================== */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-light);
+      overflow: hidden;
+    }
+
+    .content-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .content-header-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .menu-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--bg-light);
+    }
+
+    .menu-toggle svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .content-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    .model-selector {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--bg-white);
+      border: 2px solid var(--rh-blue);
+      border-radius: var(--radius-sm);
+      color: var(--rh-blue);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .model-selector:hover {
+      background-color: #E7F1FA;
+    }
+
+    .model-selector svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* =====================================================
+       CHAT AREA
+       ===================================================== */
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-lg);
+      overflow-y: auto;
+    }
+
+    /* Info Alert */
+    .info-alert {
+      display: flex;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--bg-info);
+      border-left: 3px solid var(--border-info);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: var(--space-lg);
+    }
+
+    .info-alert-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--rh-blue);
+    }
+
+    .info-alert-content h4 {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .info-alert-content p {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Greeting Section */
+    .greeting-section {
+      text-align: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .greeting-hello {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--rh-blue);
+      margin-bottom: var(--space-xs);
+    }
+
+    .greeting-question {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+    }
+
+    /* Prompt Cards */
+    .prompt-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .prompt-card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+    }
+
+    .prompt-card:hover {
+      border-color: var(--border-medium);
+      box-shadow: var(--shadow-card);
+      transform: translateY(-2px);
+    }
+
+    .prompt-card-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+
+    .prompt-card-title svg {
+      width: 16px;
+      height: 16px;
+      color: var(--color-text-muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .prompt-card-description {
+      font-size: 14px;
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       MESSAGE INPUT
+       ===================================================== */
+    .message-input-container {
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--bg-light);
+    }
+
+    .message-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      transition: border-color 0.15s ease;
+    }
+
+    .message-input-wrapper:focus-within {
+      border-color: var(--rh-blue);
+    }
+
+    .message-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-family: var(--font-text);
+      color: var(--color-text-primary);
+      padding: var(--space-sm) 0;
+    }
+
+    .message-input::placeholder {
+      color: var(--color-text-muted);
+    }
+
+    .message-input:focus {
+      outline: none;
+    }
+
+    .input-action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .input-action-btn:hover {
+      background-color: var(--bg-light);
+      color: var(--color-text-primary);
+    }
+
+    .input-action-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      margin: var(--space-sm) auto 0;
+      width: fit-content;
+      font-size: 12px;
+      color: var(--rh-blue);
+      cursor: pointer;
+      background: none;
+      border: none;
+      outline: none;
+    }
+
+    .disclaimer:hover {
+      text-decoration: underline;
+    }
+
+    .disclaimer svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* =====================================================
+       RESPONSIVE ADJUSTMENTS
+       ===================================================== */
+    @media (max-width: 1200px) {
+      .prompt-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .chat-history-panel {
+        display: none;
+      }
+      
+      .prompt-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      
+      .search-input {
+        width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+      <div class="top-nav-left">
+        <a href="/" class="logo">
+          <svg class="logo-icon" viewBox="0 0 36 36" fill="none">
+            <path d="M18 0C8.059 0 0 8.059 0 18s8.059 18 18 18 18-8.059 18-18S27.941 0 18 0z" fill="#EE0000"/>
+            <path d="M26.5 14.5c-.8-1.5-2.3-2.5-4-2.5h-9c-1.7 0-3.2 1-4 2.5l-2.5 5c-.5 1-.5 2.2 0 3.2.5 1 1.4 1.8 2.5 2l2.5.5c.3 0 .5-.2.5-.5v-3c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v3c0 .3.2.5.5.5l2.5-.5c1.1-.2 2-1 2.5-2 .5-1 .5-2.2 0-3.2l-2.5-5z" fill="#FFF"/>
+          </svg>
+          <div class="logo-text">
+            <span>Red Hat</span>
+            Developer Hub
+          </div>
+        </a>
+        <div class="search-container">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" class="search-input" placeholder="Search...">
+        </div>
+      </div>
+      <div class="top-nav-right">
+        <button class="nav-icon-btn" title="Self-service">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>
+        </button>
+        <button class="nav-icon-btn" title="Starred items">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </button>
+        <button class="nav-icon-btn" title="Application launcher">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="3" width="6" height="6" rx="1"/>
+            <rect x="10" y="3" width="6" height="6" rx="1"/>
+            <rect x="17" y="3" width="4" height="6" rx="1"/>
+            <rect x="3" y="10" width="6" height="6" rx="1"/>
+            <rect x="10" y="10" width="6" height="6" rx="1"/>
+            <rect x="17" y="10" width="4" height="6" rx="1"/>
+            <rect x="3" y="17" width="6" height="4" rx="1"/>
+            <rect x="10" y="17" width="6" height="4" rx="1"/>
+            <rect x="17" y="17" width="4" height="4" rx="1"/>
+          </svg>
+        </button>
+        <button class="nav-icon-btn" title="Help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="user-menu">
+          <div class="user-avatar">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+          </div>
+          <span class="user-name">Guest</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-container">
+      <!-- Left Sidebar -->
+      <nav class="sidebar">
+        <div class="sidebar-nav">
+          <a href="/" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+            Home
+          </a>
+          <a href="/catalog" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+            Catalog
+          </a>
+          <a href="/api-docs" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+            APIs
+          </a>
+          <a href="/learning-paths" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+            Learning Paths
+          </a>
+          <a href="/catalog/default/system/rhdh-local/docs" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            RHDH Local G...
+          </a>
+
+          <div class="nav-separator"></div>
+
+          <a href="/docs" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            Docs
+          </a>
+          <a href="/bulk-import/repositories" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Bulk import
+          </a>
+          <a href="/lightspeed" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            Lightspeed
+          </a>
+
+          <div class="nav-separator"></div>
+
+          <button class="nav-item-expandable">
+            <div class="nav-item-content">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              Administration
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Chat History Panel -->
+      <aside class="chat-history-panel">
+        <div class="chat-history-header">
+          <div class="chat-history-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Chat history
+          </div>
+          <button class="close-panel-btn" title="Close drawer panel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        <div class="chat-history-search">
+          <div class="chat-search-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" class="chat-search-input" placeholder="Search previous chats...">
+          </div>
+        </div>
+        <div class="resize-handle"></div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <header class="content-header">
+          <div class="content-header-left">
+            <button class="menu-toggle" title="Chat history menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <line x1="3" y1="18" x2="21" y2="18"/>
+              </svg>
+            </button>
+            <h1 class="content-title">Developer Lightspeed</h1>
+          </div>
+          <button class="model-selector">
+            /app-root/e...
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+        </header>
+
+        <div class="chat-area">
+          <!-- Info Alert -->
+          <div class="info-alert">
+            <svg class="info-alert-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <div class="info-alert-content">
+              <h4>Important</h4>
+              <p>Developer Lightspeed can answer questions on many topics using your configured models. Developer Lightspeed's responses are influenced by the Red Hat Developer Hub documentation but Developer Lightspeed does not have access to your Software Catalog, TechDocs, or Templates etc. Do not include personal or sensitive information in your input. Interactions with Developer Lightspeed may be reviewed and used to improve products or services.</p>
+            </div>
+          </div>
+
+          <!-- Greeting Section -->
+          <div class="greeting-section">
+            <h2 class="greeting-hello">Hello, Guest</h2>
+            <p class="greeting-question">How can I help you today?</p>
+          </div>
+
+          <!-- Prompt Cards -->
+          <div class="prompt-cards">
+            <article class="prompt-card">
+              <h3 class="prompt-card-title">
+                Getting Started with Red Hat Developer Hub
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="7 7 17 7 17 17"/>
+                </svg>
+              </h3>
+              <p class="prompt-card-description">Can you guide me through the first steps to start using Developer Hub as a developer, like exploring the Software Catalog and adding my service?</p>
+            </article>
+
+            <article class="prompt-card">
+              <h3 class="prompt-card-title">
+                Get Help On Code Readability
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="7 7 17 7 17 17"/>
+                </svg>
+              </h3>
+              <p class="prompt-card-description">Can you suggest techniques I can use to make my code more readable and maintainable?</p>
+            </article>
+
+            <article class="prompt-card">
+              <h3 class="prompt-card-title">
+                Get Help With Debugging
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="7 7 17 7 17 17"/>
+                </svg>
+              </h3>
+              <p class="prompt-card-description">My application is throwing an error when trying to connect to the database. Can you help me identify the issue?</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Message Input -->
+        <div class="message-input-container">
+          <div class="message-input-wrapper">
+            <input type="text" class="message-input" placeholder="Send a message and optionally upload a JSON, YAML, TXT, or XML file...">
+            <button class="input-action-btn" title="Attach">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+              </svg>
+            </button>
+            <button class="input-action-btn" title="Use microphone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <button class="disclaimer">
+            Always check AI/LLM generated responses for accuracy prior to use.
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+
